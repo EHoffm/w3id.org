@@ -6,48 +6,46 @@ Options -MultiViews
 #   https://circularfactory.github.io/<Ontology>/latest/...          (latest release)
 #   https://circularfactory.github.io/<Ontology>/v/<version>/docs/... (one release)
 # Each release folder holds index.html and ontology.ttl, ontology.owl, ontology.jsonld, ontology.nt.
+# A trailing slash is accepted by each pattern (no extra redirect).
 # Every target below is an absolute URL: a relative target in this file resolves to the
 # server's file path (/var/www/w3id.org/ids/circularfactory/...).
 
-# Trailing slash: remove it
-RewriteRule ^(.+)/$                                                   https://w3id.org/circularfactory/$1                                    [R=302,NE,L]
-
 # Serialization by file extension (<Ontology>.ttl, <Ontology>/<version>.owl, ...)
 RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)\.(ttl|owl|jsonld|nt)$  https://circularfactory.github.io/$1/v/$2/docs/ontology.$3  [R=302,NE,L]
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?\.(ttl|owl|jsonld|nt)$                    https://circularfactory.github.io/$1/latest/ontology.$2    [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?\.(ttl|owl|jsonld|nt)$                 https://circularfactory.github.io/$1/latest/ontology.$2                [R=302,NE,L]
 
 # Serialization by path (<Ontology>/ttl, <Ontology>/<version>/xml, ...)
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/(ttl|xml|json|nt)$    https://circularfactory.github.io/$1/v/$2/docs/$3          [R=302,NE,L]
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/(ttl|xml|json|nt)$                       https://circularfactory.github.io/$1/latest/$2             [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/(ttl|xml|json|nt)/?$   https://circularfactory.github.io/$1/v/$2/docs/$3          [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/(ttl|xml|json|nt)/?$                  https://circularfactory.github.io/$1/latest/$2                         [R=302,NE,L]
 
 # Serialization by Accept header (content negotiation) for <Ontology>, <Ontology>/latest, <Ontology>/<version>
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)$            https://circularfactory.github.io/$1/v/$2/docs/ontology.ttl          [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$                  https://circularfactory.github.io/$1/v/$2/docs/ontology.ttl            [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?$                              https://circularfactory.github.io/$1/latest/ontology.ttl             [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/?$                                    https://circularfactory.github.io/$1/latest/ontology.ttl               [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/(rdf|owl)\+xml
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)$            https://circularfactory.github.io/$1/v/$2/docs/ontology.owl          [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$                  https://circularfactory.github.io/$1/v/$2/docs/ontology.owl            [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/(rdf|owl)\+xml
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?$                              https://circularfactory.github.io/$1/latest/ontology.owl             [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/?$                                    https://circularfactory.github.io/$1/latest/ontology.owl               [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)$            https://circularfactory.github.io/$1/v/$2/docs/ontology.jsonld       [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$                  https://circularfactory.github.io/$1/v/$2/docs/ontology.jsonld         [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?$                              https://circularfactory.github.io/$1/latest/ontology.jsonld          [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/?$                                    https://circularfactory.github.io/$1/latest/ontology.jsonld            [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/n-triples
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)$            https://circularfactory.github.io/$1/v/$2/docs/ontology.nt           [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$                  https://circularfactory.github.io/$1/v/$2/docs/ontology.nt             [R=302,NE,L]
 RewriteCond %{HTTP_ACCEPT} application/n-triples
-RewriteRule ^([A-Za-z0-9]+)(?:/latest)?$                              https://circularfactory.github.io/$1/latest/ontology.nt              [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(?:/latest)?/?$                                    https://circularfactory.github.io/$1/latest/ontology.nt                [R=302,NE,L]
 
 # Documentation (HTML)
 # Suite overview page: latest, and one version
-RewriteRule ^$                                                        https://circularfactory.github.io/latest/index.html                  [R=302,NE,L]
-RewriteRule ^index.html$                                              https://circularfactory.github.io/latest/index.html                  [R=302,NE,L]
-RewriteRule ^([0-9]+\.[0-9]+(?:\.[0-9]+)?)(?:/index.html)?$           https://circularfactory.github.io/v/$1/index.html                    [R=302,NE,L]
+RewriteRule ^$                                                                https://circularfactory.github.io/latest/index.html                    [R=302,NE,L]
+RewriteRule ^index\.html$                                                     https://circularfactory.github.io/latest/index.html                    [R=302,NE,L]
+RewriteRule ^([0-9]+\.[0-9]+(?:\.[0-9]+)?)(?:/index\.html)?/?$                https://circularfactory.github.io/v/$1/index.html                      [R=302,NE,L]
 
 # One ontology, one version: <Ontology>/<version>
-RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)$            https://circularfactory.github.io/$1/v/$2/docs/index.html            [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$                  https://circularfactory.github.io/$1/v/$2/docs/index.html              [R=302,NE,L]
 
 # One ontology, latest version: <Ontology>, <Ontology>/latest, <Ontology>/latest/<path>
-RewriteRule ^([A-Za-z0-9]+)$                                          https://circularfactory.github.io/$1/latest/                         [R=302,NE,L]
-RewriteRule ^([A-Za-z0-9]+)/latest(?:/(.*))?$                         https://circularfactory.github.io/$1/latest/$2                       [R=302,NE,L]
-RewriteRule ^([A-Za-z0-9]+)(.*)$                                      https://circularfactory.github.io/$1/latest$2                        [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/?$                                                https://circularfactory.github.io/$1/latest/                           [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)/latest(?:/(.*))?$                                 https://circularfactory.github.io/$1/latest/$2                         [R=302,NE,L]
+RewriteRule ^([A-Za-z0-9]+)(.*)$                                              https://circularfactory.github.io/$1/latest$2                          [R=302,NE,L]
